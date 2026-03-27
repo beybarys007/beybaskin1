@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Market</title>
+<style>
+:root {
+  --bg: #0d0f14;
+  --card: #151922;
+  --accent: #4df3c5;
+  --accent2: #5a8cff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial;
+  background: linear-gradient(135deg, #0d0f14, #0a0c10);
+  color: white;
+}
+
+header {
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(20,20,30,0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.box {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2 { text-align: center; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  background: #0f131b;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.switch {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.error { color: red; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CS2 Market</div>
+</header>
+
+<div class="container">
+  <div class="box">
+    <h2>Вход</h2>
+    <input id="loginUser" placeholder="Логин">
+    <input id="loginPass" type="password" placeholder="Пароль">
+    <button onclick="login()">Войти</button>
+    <p id="loginError" class="error"></p>
+  </div>
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("loginUser").value;
+  let pass = document.getElementById("loginPass").value;
+
+  let savedUser = localStorage.getItem("user");
+  let savedPass = localStorage.getItem("pass");
+
+  if (user === savedUser && pass === savedPass) {
+    // ✅ ПЕРЕХОД НА ТВОЮ ССЫЛКУ
+    window.location.href = "http://127.0.0.1:5500/главныйэкран.html"; 
+  } else {
+    document.getElementById("loginError").innerText = "Неверный логин или пароль";
+  }
+}
+
+// Для теста создаём аккаунт по умолчанию
+localStorage.setItem("user", "admin");
+localStorage.setItem("pass", "1234");
+</script>
+
+</body>
+</html>

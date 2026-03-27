@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Market - Магазин</title>
+<style>
+:root {
+  --bg: #0d0f14;
+  --card: #151922;
+  --accent: #4df3c5;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial;
+  background: var(--bg);
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: #11151c;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+nav a {
+  margin: 0 10px;
+  color: #aaa;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.container {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.price {
+  color: var(--accent);
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.sidebar {
+  width: 200px;
+  background: #11151c;
+  padding: 15px;
+  position: fixed;
+  height: 100%;
+}
+
+.sidebar h3 {
+  margin-top: 0;
+}
+
+.content {
+  margin-left: 220px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CS2 Market</div>
+  <nav>
+    <a href="#">Магазин</a>
+    <a href="http://127.0.0.1:5500/инвентарь.html">Инвентарь</a>
+    <a href="#">Продажа</a>
+    <a href="#">Steam</a>
+    <a href="index.html">Выйти</a>
+  </nav>
+</header>
+
+<div class="sidebar">
+  <h3>Разделы</h3>
+  <p>🔥 Популярные</p>
+  <p>💎 Дорогие</p>
+  <p>💰 Дешевые</p>
+  <p>🔫 Оружие</p>
+</div>
+
+<div class="content">
+  <div class="container">
+    <h2>Продажа скинов</h2>
+    <div class="grid" id="skins"></div>
+  </div>
+</div>
+
+<script>
+const skins = [
+  {name: "AK-47 | Redline", price: 10, img: "https://i.ytimg.com/vi/MDJ8YRRz0M0/maxresdefault.jpg"},
+  {name: "AWP | Dragon Lore", price: 500, img: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_awp_cu_awp_dragonlore_light_large.0f7f02.png"},
+  {name: "M4A4 | Howl", price: 300, img: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_m4a1_s_cu_m4a4_howl_light_large.4f3d2f.png"},
+  {name: "Karambit | Fade", price: 800, img: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_karambit_cu_karambit_fade_light_large.1a7b2d.png"},
+  {name: "Deagle | Blaze", price: 150, img: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_deagle_cu_deagle_blaze_light_large.3b5f0e.png"}
+];
+
+function loadSkins() {
+  const container = document.getElementById("skins");
+  skins.forEach(s => {
+    container.innerHTML += `
+      <div class="card">
+        <h4>${s.name}</h4>
+        <p class="price">${s.price}$</p>
+        <button onclick="buy('${s.name}')">Купить</button>
+      </div>
+    `;
+  });
+}
+
+function buy(name) {
+  alert("Ты купил: " + name);
+}
+
+window.onload = loadSkins;
+</script>
+
+</body>
+</html>
